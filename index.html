@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Berkay Kalender | 2D &amp; 3D Animation, UE5 Cutscenes &amp; Trailers</title>
   <meta name="description"
-    content="2D and 3D animator and cutscene director in Vilnius. Unreal Engine 5 cutscenes, animated game and webcomic trailers, and ComfyUI + LTX 2.5 animation workflows.">
+    content="2D and 3D animator and cutscene director in Vilnius. Unreal Engine 5 cutscenes, animated game and webcomic trailers, and ComfyUI + LTX 2.5 / Wan 2.2 animation workflows.">
   <meta name="keywords"
-    content="2D and 3D animator, Unreal Engine 5 cutscene director, UE5 Sequencer, indie game trailer, webcomic animation, ComfyUI LTX 2.5 workflow, Berkay Kalender">
+    content="2D and 3D animator, Unreal Engine 5 cutscene director, UE5 Sequencer, indie game trailer, webcomic animation, ComfyUI LTX 2.5 / Wan 2.2 workflow, Berkay Kalender">
   <meta property="og:title" content="Berkay Kalender | 2D &amp; 3D Animation, UE5 Cutscenes &amp; Trailers">
   <meta property="og:description"
     content="Unreal Engine 5 cutscenes, hand-drawn 2D animation, and AI-assisted animation workflows for games and webcomics.">
@@ -29,7 +29,7 @@
     "addressLocality": "Vilnius",
     "addressCountry": "LT"
   },
-  "knowsAbout": ["3D Cutscenes", "2D Animation", "Unreal Engine 5 Sequencer", "Webcomics", "ComfyUI & LTX 2.5 Workflows", "Blender", "Unity", "Psychology"],
+  "knowsAbout": ["3D Cutscenes", "2D Animation", "Unreal Engine 5 Sequencer", "Webcomics", "ComfyUI & LTX 2.5 / Wan 2.2 Workflows", "Blender", "Unity", "Psychology"],
   "alumniOf": [
     {"@type": "CollegeOrUniversity", "name": "Istanbul Bilgi University"},
     {"@type": "CollegeOrUniversity", "name": "Vilnius Gediminas Technical University"}
@@ -138,6 +138,19 @@
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Balanced headings keep a lone word from dropping onto its own line;
+       pretty paragraphs stop the last line from ending on a single word. */
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
     }
 
     a,
@@ -655,7 +668,10 @@
       line-height: 1.15;
       letter-spacing: -0.03em;
       color: #FFFFFF;
-      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.68);
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.95),
+        0 3px 10px rgba(0, 0, 0, 0.85),
+        0 18px 52px rgba(0, 0, 0, 0.7);
     }
 
     .reel-hud-bar {
@@ -907,6 +923,7 @@
       line-height: 1.26;
       letter-spacing: -0.03em;
       color: var(--ink-dark);
+      text-wrap: balance;
     }
 
     .inline-focus {
@@ -1010,9 +1027,8 @@
 
     .scrubber-viewport {
       position: relative;
-      aspect-ratio: 21 / 9;
-      min-height: 290px;
-      max-height: 520px;
+      aspect-ratio: 16 / 9;
+      min-height: 240px;
       width: 100%;
       background: #070707;
       overflow: hidden;
@@ -1024,10 +1040,12 @@
       inset: 0;
     }
 
-    .scrubber-layer img {
+    .scrubber-layer img,
+    .scrubber-layer video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .scrubber-before {
@@ -1035,8 +1053,12 @@
       clip-path: inset(0 50% 0 0);
     }
 
-    .scrubber-before img {
-      filter: grayscale(1) contrast(1.4) brightness(0.76);
+    /* The squared grid and the desaturated treatment belong to the BEFORE side
+       itself, not to whichever file is loaded there. Swapping input_3.jpg for
+       footage, a video, or anything else keeps the pattern intact. */
+    .scrubber-before img,
+    .scrubber-before video {
+      filter: grayscale(0) contrast(1.4) brightness(0.76);
     }
 
     .scrubber-before::after {
@@ -1048,6 +1070,7 @@
         linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
       background-size: 32px 32px;
       pointer-events: none;
+      z-index: 3;
     }
 
     .scrubber-label {
@@ -2170,6 +2193,7 @@
     .pass-privilege-card {
       position: relative;
       overflow: hidden;
+      border-radius: 18px;
       border: 1px solid rgba(243, 239, 230, 0.26);
       background:
         radial-gradient(ellipse at 18% -10%, rgba(var(--accent-rgb), 0.22) 0%, transparent 56%),
@@ -2333,12 +2357,6 @@
       border: 1px solid rgba(243, 239, 230, 0.24);
       background: rgba(255, 255, 255, 0.035);
       color: var(--ink-light);
-    }
-
-    .pass-perk-chip b {
-      color: var(--accent);
-      font-weight: 600;
-      margin-right: 0.3rem;
     }
 
     .pass-cta-btn {
@@ -2635,7 +2653,7 @@
       <li><a href="#pipeline" class="drawer-link"><span class="idx">02</span>Process</a></li>
       <li><a href="#services" class="drawer-link"><span class="idx">03</span>Commissions &amp; Brief</a></li>
       <li><a href="#about" class="drawer-link"><span class="idx">04</span>About &amp; Devlog</a></li>
-      <li><a href="#support" class="drawer-link"><span class="idx">05</span>Fancy Stars Pass &amp; Contact</a></li>
+      <li><a href="#support" class="drawer-link"><span class="idx">05</span>Studio Membership &amp; Contact</a></li>
     </ul>
     <div class="menu-drawer-foot">
       <span>VILNIUS, LITHUANIA</span>
@@ -2664,7 +2682,7 @@
 
         <div class="reel-expanded-overlay" id="reelOverlay">
           <h1 class="reel-center-headline">
-            3D cutscenes in Unreal Engine 5, 2D animation, and game trailers.
+            Your blockout becomes a game trailer. Your comic panel starts moving
           </h1>
 
           <div class="reel-hud-bar">
@@ -2708,7 +2726,7 @@
     <div class="container">
       <div class="manifesto-block rv">
         <p class="manifesto-lead">
-          I direct <a href="#works" class="inline-focus">3D cutscenes in Unreal Engine 5</a> and combine <a href="#works" class="inline-focus">hand-drawn 2D art with AI workflows</a> to make trailers, cutscenes, and animated shorts for games and webcomics.
+          I direct <a href="#works" class="inline-focus">3D cutscenes in Unreal Engine</a> and animate <a href="#works" class="inline-focus">hand-drawn 2D art with AI workflows</a> I ship trailers and animated shorts for games and webcomics.
         </p>
 
         <div class="manifesto-actions">
@@ -2728,22 +2746,24 @@
         <div class="scrubber-topbar">
           <span class="scrubber-kicker">Before &amp; After · Drag to Compare ↔</span>
           <div class="scrubber-tabs" role="tablist">
-            <button type="button" class="scrubber-tab active" data-mode="ue5" role="tab" aria-selected="true">01 / UE5 Cutscene</button>
-            <button type="button" class="scrubber-tab" data-mode="hybrid3d" role="tab" aria-selected="false">02 / 3D to Stylized</button>
-            <button type="button" class="scrubber-tab" data-mode="hybrid2d" role="tab" aria-selected="false">03 / 2D Sketch to Motion</button>
+            <button type="button" class="scrubber-tab active" data-mode="ue5" role="tab" aria-selected="true">01 / UE5 Viewport to Render</button>
+            <button type="button" class="scrubber-tab" data-mode="hybrid3d" role="tab" aria-selected="false">02 / Static Art to Trailer</button>
+            <button type="button" class="scrubber-tab" data-mode="hybrid2d" role="tab" aria-selected="false">03 / Sketch to Animation</button>
           </div>
         </div>
 
         <div class="scrubber-viewport">
           <div class="scrubber-layer scrubber-after">
-            <img id="scrubImgAfter" src="img/hatman.jpg" alt="Final rendered cutscene frame">
+            <img id="scrubImgAfter" src="img/hatman.jpg" alt="Final rendered or animated scene" style="display: none;">
+            <video id="scrubVidAfter" src="img/hatman-render.mp4" autoplay muted loop playsinline preload="auto"></video>
           </div>
           <div class="scrubber-layer scrubber-before" id="scrubBefore">
-            <img id="scrubImgBefore" src="img/hatman.jpg" alt="3D camera blockout frame">
+            <img id="scrubImgBefore" src="img/hatman-viewport.jpg" alt="Unreal Engine 5 editor viewport, unlit">
+            <video id="scrubVidBefore" autoplay muted loop playsinline preload="metadata" style="display: none;"></video>
           </div>
 
-          <span class="scrubber-label left" id="scrubLabelLeft">BEFORE · 3D CAMERA BLOCKOUT</span>
-          <span class="scrubber-label right" id="scrubLabelRight">AFTER · FINAL UE5 RENDER</span>
+          <span class="scrubber-label left" id="scrubLabelLeft">BEFORE · UE5 EDITOR VIEWPORT</span>
+          <span class="scrubber-label right" id="scrubLabelRight">AFTER · FINAL CUTSCENE RENDER</span>
 
           <div class="scrubber-hairline" id="scrubDivider">
             <div class="scrubber-knob">↔</div>
@@ -2755,8 +2775,8 @@
 
         <div class="scrubber-meta-bar">
           <div class="scrubber-meta-text">
-            <strong id="scrubTitle">The Hatman · Unreal Engine 5 Cutscene</strong>
-            <span id="scrubDesc">3D camera and lighting blockout vs. final in-engine MetaHuman render.</span>
+            <strong id="scrubTitle">The Hatman · UE5 Viewport to Final Cutscene</strong>
+            <span id="scrubDesc">Unlit Unreal Engine 5 Sequencer camera view vs. final lit MetaHuman cutscene.</span>
           </div>
           <span class="track-tag" id="scrubBadge">Track A · 0% AI</span>
         </div>
@@ -2818,9 +2838,9 @@
               <span class="case-num">02</span>
               <h3 class="case-title">FANCY STARS &amp; LETHE</h3>
             </div>
-            <span class="case-role">Creator · 2D Art · ComfyUI + LTX 2.5</span>
+            <span class="case-role">Creator · 2D Art · ComfyUI + LTX 2.5 / Wan 2.2</span>
           </div>
-          <p class="case-desc">Original 2D fantasy webcomic series and animated shorts, including the 51-second Fancy Stars teaser and the 3-minute short film LETHE, built with hand-drawn 2D keyframes and ComfyUI + LTX 2.5.</p>
+          <p class="case-desc">Original 2D fantasy webcomic and animated shorts: the 51-second Fancy Stars teaser and the 3-minute film LETHE, built from hand-drawn keyframes and ComfyUI + LTX 2.5 / Wan 2.2.</p>
           <span class="case-action">Watch Shorts &amp; Series <span>↗</span></span>
         </a>
 
@@ -2900,7 +2920,7 @@
         <div>
           <span class="chapter-pill rv">Process</span>
           <h2 class="chapter-display-title rv rv-d1">
-            Locked cameras and character sheets. <span class="ul">Consistent</span> frames.
+            Locked cameras and character sheets keep every frame <span class="ul">on-model</span>.
           </h2>
         </div>
         <p class="chapter-head-note rv rv-d2">
@@ -2929,7 +2949,7 @@
           <span class="pipe-num">03</span>
           <div>
             <h3>In-Engine or AI-Assisted Render</h3>
-            <p>Track A renders directly in Unreal Engine 5 or hand-drawn 2D with zero AI frames. Track B animates locked frames through ComfyUI and LTX 2.5.</p>
+            <p>Track A renders directly in Unreal Engine 5 or hand-drawn 2D with zero AI frames. Track B animates locked frames through ComfyUI and LTX 2.5 / Wan 2.2.</p>
           </div>
         </div>
 
@@ -2966,7 +2986,7 @@
           <p>Rendered directly in Unreal Engine 5 Sequencer or drawn by hand in Clip Studio Paint. Built for Steam store pages and projects requiring zero generative AI disclosure.</p>
         </div>
         <div class="track-cell">
-          <span class="track-cell-head">Track B · 2D/3D + ComfyUI &amp; LTX 2.5</span>
+          <span class="track-cell-head">Track B · 2D/3D + ComfyUI &amp; LTX 2.5 / Wan 2.2</span>
           <p>Locked 3D viewport stills or hand-drawn 2D keyframes animated through custom ComfyUI consistency workflows. Built for webcomic trailers, social promos, and stylized shorts.</p>
         </div>
       </div>
@@ -3023,7 +3043,7 @@
           </div>
           <ul class="format-specs">
             <li>Custom ComfyUI workflow (.json) tuned to your 2D art or 3D stills</li>
-            <li>Character consistency setup using Image-to-Image and LTX 2.5</li>
+            <li>Character consistency setup using Image-to-Image and LTX 2.5 / Wan 2.2</li>
             <li>Configured for 8GB+ local GPUs plus RunPod cloud setup</li>
             <li>Written guide and 60-minute live walkthrough call</li>
           </ul>
@@ -3097,7 +3117,7 @@
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-panel" style="max-height: 260px;">
-              <p>You pick the track upfront. Under Valve's Steam policy, store videos containing AI-generated frames require disclosure, whereas pure in-engine or hand-drawn renders do not. Choose Track A (100% Native UE5 / Hand-Drawn 2D) when you need zero AI frames. Choose Track B (2D/3D + ComfyUI and LTX 2.5) for webcomic teasers, social clips, or stylized trailers where faster turnaround fits best.</p>
+              <p>You pick the track upfront. Under Valve's Steam policy, store videos with AI-generated frames require disclosure; pure in-engine or hand-drawn renders do not. Choose Track A (100% Native UE5 / Hand-Drawn 2D) for zero AI frames. Choose Track B (2D/3D + ComfyUI and LTX 2.5 / Wan 2.2) for faster turnarounds on webcomic teasers, social clips, and stylized trailers.</p>
             </div>
           </div>
 
@@ -3107,7 +3127,7 @@
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-panel">
-              <p>For 3D scenes, cameras and lighting are blocked in UE5 or Blender first, start and end frames are styled in ComfyUI Image-to-Image, and short 2-to-4 second motion passes run through LTX 2.5. For 2D projects, every shot starts from hand-drawn keyframes and a locked character turnaround sheet.</p>
+              <p>For 3D scenes, cameras and lighting are blocked in UE5 or Blender first, start and end frames are styled in ComfyUI Image-to-Image, and short 2-to-4 second motion passes run through LTX 2.5 / Wan 2.2. For 2D projects, every shot starts from hand-drawn keyframes and a locked character turnaround sheet.</p>
             </div>
           </div>
 
@@ -3151,7 +3171,7 @@
             With a <strong>BA in Psychology (Honors)</strong> from Istanbul Bilgi University and Multimedia Design studies at <strong>VILNIUS TECH</strong>, I approach animation from two angles: what makes an audience connect emotionally, and how to hold visual consistency from rough sketch to final cut.
           </p>
           <p>
-            Recent work includes <strong>Fancy Stars</strong> (an original 2D fantasy comic and animated series), <strong>LETHE</strong> (a 3-minute animated short film), <strong>The Hatman</strong> (an Unreal Engine 5 Sequencer and MetaHuman cutscene), <strong>CHLORINE</strong> (a UE5 co-op game), <strong>WORN</strong> (made solo in 48 hours at Global Game Jam Lithuania 2026), and <strong>The Catio</strong> (a 2D platformer built during Google Game &amp; App Academy).
+            Recent work: <strong>Fancy Stars</strong> (original 2D comic and animated series), <strong>LETHE</strong> (3-minute animated short film), <strong>The Hatman</strong> (Unreal Engine 5 Sequencer and MetaHuman cutscene), <strong>CHLORINE</strong> (UE5 co-op game), <strong>WORN</strong> (solo in 48 hours at Global Game Jam Lithuania 2026), and <strong>The Catio</strong> (2D platformer from Google Game &amp; App Academy).
           </p>
         </div>
 
@@ -3160,7 +3180,7 @@
           <ul class="spec-table">
             <li>Unreal Engine 5 <span>Sequencer · Lumen · MetaHuman</span></li>
             <li>Blender &amp; Unity / C# <span>3D Layout · Camera · 2D Sprites</span></li>
-            <li>ComfyUI &amp; LTX 2.5 <span>I2I · Keyframe I2V · Consistency</span></li>
+            <li>ComfyUI &amp; LTX 2.5 / Wan 2.2 <span>I2I · Keyframe I2V · Consistency</span></li>
             <li>Clip Studio Paint <span>Hand-Drawn 2D · Storyboards</span></li>
             <li>Premiere &amp; After Effects <span>Compositing · Sound &amp; Cut</span></li>
           </ul>
@@ -3238,33 +3258,23 @@
         </a>
       </div>
 
-      <!-- Dark Metallic Fancy Stars Pass + Centered Newsletter Workflow Box -->
+      <!-- Dark Metallic Studio Membership + Centered Newsletter Workflow Box -->
       <div class="creator-hub-stack">
         <div class="pass-privilege-card rv" id="support">
-          <div class="pass-topbar">
-            <span class="pass-serial"><span class="pass-dot"></span>Fancy Stars Pass // Insider Access</span>
-            <span class="pass-tier-tag">Early Releases &amp; Production Files</span>
-          </div>
-
           <div class="pass-body">
-            <div class="pass-preview-strip">
-              <div class="pass-preview-frame"><img src="img/fancystars.jpg" alt="Fancy Stars frame"></div>
-              <div class="pass-preview-frame"><img src="img/catio.jpg" alt="The Catio frame"></div>
-            </div>
-
-            <h3>Early Episodes, Uncut Comics &amp; Project Files</h3>
+            <h3>Studio Membership</h3>
             <p>
-              Unlock new Fancy Stars animations and comic chapters ahead of public release, download production ComfyUI workflows (.json), and inspect character sheets and raw scene files on Ko-fi.
+              Support keeps the tools, render time, and credits going so I can ship one new asset pack every month. Members get behind-the-scenes posts, production files, and early releases.
             </p>
 
             <div class="pass-perks">
-              <span class="pass-perk-chip"><b>01</b>Early Episode &amp; Comic Releases</span>
-              <span class="pass-perk-chip"><b>02</b>Production ComfyUI .JSON Files</span>
-              <span class="pass-perk-chip"><b>03</b>Character Sheets &amp; Scene Files</span>
+              <span class="pass-perk-chip">€3 · Behind the Scenes</span>
+              <span class="pass-perk-chip">€7 · Production Files</span>
+              <span class="pass-perk-chip">€15 · Studio Support</span>
             </div>
 
             <a href="https://ko-fi.com/levelupthedev" target="_blank" rel="noopener" class="pass-cta-btn">
-              <span>Unlock Fancy Stars Pass</span>
+              <span>Join on Ko-fi</span>
               <span>↗</span>
             </a>
           </div>
@@ -3275,7 +3285,7 @@
             <span class="scrubber-kicker" style="color:var(--accent);display:block;margin-bottom:0.45rem;">Free Workflows &amp; Updates</span>
             <h3>Get Free Workflows &amp; Release Notes</h3>
             <p>
-              Subscribe for free ComfyUI consistency workflows, 2D and 3D animation breakdowns, and alerts when new shorts or games release. Sent once or twice a month.
+              Free ComfyUI consistency workflows, 2D and 3D breakdowns, and release alerts for new shorts and games. Sent once or twice a month.
             </p>
           </div>
 
@@ -3334,7 +3344,7 @@
             <li><a href="#works">Selected Work</a></li>
             <li><a href="#pipeline">Process</a></li>
             <li><a href="#services">Commissions</a></li>
-            <li><a href="#support">Fancy Stars Pass</a></li>
+            <li><a href="#support">Studio Membership</a></li>
             <li><a href="#newsletter">Newsletter</a></li>
           </ul>
         </div>
@@ -3342,18 +3352,17 @@
         <div class="footer-col">
           <h4>Channels</h4>
           <ul>
-            <li><a href="https://www.youtube.com/@berkaykalender" target="_blank" rel="noopener">YouTube (@berkaykalender)</a></li>
+            <li><a href="https://www.youtube.com/@berkaykalender" target="_blank" rel="noopener">YouTube</a></li>
             <li><a href="https://www.behance.net/fancymultimedia" target="_blank" rel="noopener">Behance</a></li>
             <li><a href="https://www.instagram.com/fancy.multimedia/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://ko-fi.com/levelupthedev" target="_blank" rel="noopener">Ko-fi</a></li>
             <li><a href="https://www.linkedin.com/in/berkaykalender/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://fancymultimedia.itch.io/worn" target="_blank" rel="noopener">itch.io</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-legal">
-        <span>© 2026 Berkay Kalender · 2D &amp; 3D Animation, Cutscenes &amp; Games</span>
+        <span>© 2026 Berkay Kalender</span>
         <a href="#top">Back to Top ↑</a>
       </div>
     </div>
@@ -3698,34 +3707,37 @@
       }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
       document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
 
-      /* 9. INTERACTIVE BEFORE/AFTER COMPARISON */
+      /* 9. INTERACTIVE BEFORE/AFTER COMPARISON (SUPPORTS IMAGES & LOOPING VIDEOS) */
       const scrubModes = {
+        /* 01: Replace with img/input_1.jpg (UE5 unlit/wireframe viewport) & img/output_1.mp4 or .jpg (Final UE5 render) */
         ue5: {
-          imgBefore: 'img/hatman.jpg',
-          imgAfter: 'img/hatman.jpg',
-          leftTag: 'BEFORE · 3D CAMERA BLOCKOUT',
-          rightTag: 'AFTER · FINAL UE5 RENDER',
-          title: 'The Hatman · Unreal Engine 5 Cutscene',
-          desc: '3D camera and lighting blockout vs. final in-engine MetaHuman render.',
+          imgBefore: 'img/hatman-viewport.jpg',
+          imgAfter: 'img/hatman-render.mp4',
+          leftTag: 'BEFORE · UE5 EDITOR VIEWPORT',
+          rightTag: 'AFTER · FINAL CUTSCENE RENDER',
+          title: 'The Hatman · UE5 Viewport to Final Cutscene',
+          desc: 'Unlit Unreal Engine 5 Sequencer camera view vs. final lit MetaHuman cutscene.',
           badge: 'Track A · 0% AI'
         },
+        /* 02: Replace with img/input_2.jpg (Static 2D comic panel or 3D blockout) & img/output_2.mp4 (Animated trailer shot) */
         hybrid3d: {
-          imgBefore: 'img/chlorine.jpg',
-          imgAfter: 'img/chlorine.jpg',
-          leftTag: 'BEFORE · 3D VIEWPORT',
-          rightTag: 'AFTER · STYLIZED PASS',
-          title: '3D Blockout to Stylized Animation',
-          desc: '3D viewport camera setup vs. stylized ComfyUI + LTX 2.5 animation pass.',
-          badge: 'Track B · 3D + ComfyUI'
+          imgBefore: 'img/input_2.png',
+          imgAfter: 'img/output_2.mp4',
+          leftTag: 'BEFORE · STATIC COMIC PANEL',
+          rightTag: 'AFTER · ANIMATED TRAILER SHOT',
+          title: 'Fancy Stars · Static Illustration to Animated Scene',
+          desc: 'Finished 2D webcomic panel vs. animated trailer shot with camera and lighting motion.',
+          badge: 'Track B · 2D Art + LTX 2.5 / Wan 2.2'
         },
+        /* 03: Live uploaded pair: img/input_3.jpg (Paper pencil sketch) -> img/output_3.mp4 (Looping animated shot) */
         hybrid2d: {
-          imgBefore: 'img/fancystars.jpg',
-          imgAfter: 'img/fancystars.jpg',
-          leftTag: 'BEFORE · 2D SKETCH',
+          imgBefore: 'img/input_3.jpg',
+          imgAfter: 'img/output_3.mp4',
+          leftTag: 'BEFORE · PENCIL SKETCH',
           rightTag: 'AFTER · ANIMATED SHOT',
-          title: 'Fancy Stars · 2D Art to Animated Short',
-          desc: 'Hand-drawn 2D comic panel vs. character-consistent animated shot.',
-          badge: 'Track B · 2D + LTX 2.5'
+          title: 'Pencil Sketch to Animated Shot',
+          desc: 'Hand-drawn pencil sketch on paper turned into a shaded, animated shot in ComfyUI and LTX 2.5 / Wan 2.2.',
+          badge: 'Track B · Sketch + ComfyUI'
         }
       };
 
@@ -3734,11 +3746,52 @@
       const scrubDivider = document.getElementById('scrubDivider');
       const scrubImgBefore = document.getElementById('scrubImgBefore');
       const scrubImgAfter = document.getElementById('scrubImgAfter');
+      const scrubVidBefore = document.getElementById('scrubVidBefore');
+      const scrubVidAfter = document.getElementById('scrubVidAfter');
       const scrubLabelLeft = document.getElementById('scrubLabelLeft');
       const scrubLabelRight = document.getElementById('scrubLabelRight');
       const scrubTitle = document.getElementById('scrubTitle');
       const scrubDesc = document.getElementById('scrubDesc');
       const scrubBadge = document.getElementById('scrubBadge');
+
+      function isVideoFile(src) {
+        return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(src || '');
+      }
+
+      function setScrubLayerMedia(imgEl, vidEl, src) {
+        if (!imgEl || !vidEl) return;
+        if (isVideoFile(src)) {
+          imgEl.style.display = 'none';
+          vidEl.style.display = 'block';
+          if (vidEl.getAttribute('src') !== src) {
+            vidEl.setAttribute('src', src);
+            vidEl.load();
+          }
+          vidEl.loop = true;
+          vidEl.muted = true;
+          vidEl.playsInline = true;
+          vidEl.play().catch(() => {});
+        } else {
+          vidEl.pause();
+          vidEl.style.display = 'none';
+          imgEl.style.display = 'block';
+          if (imgEl.getAttribute('src') !== src) {
+            imgEl.setAttribute('src', src);
+          }
+        }
+      }
+
+      function applyScrubMode(modeKey) {
+        const mode = scrubModes[modeKey];
+        if (!mode) return;
+        setScrubLayerMedia(scrubImgBefore, scrubVidBefore, mode.imgBefore);
+        setScrubLayerMedia(scrubImgAfter, scrubVidAfter, mode.imgAfter);
+        scrubLabelLeft.textContent = mode.leftTag;
+        scrubLabelRight.textContent = mode.rightTag;
+        scrubTitle.textContent = mode.title;
+        scrubDesc.textContent = mode.desc;
+        scrubBadge.textContent = mode.badge;
+      }
 
       function setScrubPos(val) {
         const pct = Math.max(4, Math.min(96, Number(val)));
@@ -3759,18 +3812,11 @@
           });
           tab.classList.add('active');
           tab.setAttribute('aria-selected', 'true');
-
-          const mode = scrubModes[tab.dataset.mode];
-          if (!mode) return;
-          scrubImgBefore.src = mode.imgBefore;
-          scrubImgAfter.src = mode.imgAfter;
-          scrubLabelLeft.textContent = mode.leftTag;
-          scrubLabelRight.textContent = mode.rightTag;
-          scrubTitle.textContent = mode.title;
-          scrubDesc.textContent = mode.desc;
-          scrubBadge.textContent = mode.badge;
+          applyScrubMode(tab.dataset.mode);
         });
       });
+
+      applyScrubMode('ue5');
 
       /* 10. FAQ ACCORDION */
       document.querySelectorAll('.faq-btn').forEach(btn => {
