@@ -15,6 +15,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://berkaykalender.dev/">
   <link rel="canonical" href="https://berkaykalender.dev/">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
 
   <script type="application/ld+json">
 {
@@ -22,7 +25,7 @@
   "@type": "Person",
   "name": "Berkay Kalender",
   "url": "https://berkaykalender.dev/",
-  "email": "kalenderberkay041@gmail.com",
+  "email": "berkaykalender@duck.com",
   "jobTitle": "2D & 3D Animator & Cutscene Director",
   "address": {
     "@type": "PostalAddress",
@@ -38,7 +41,7 @@
     "https://www.linkedin.com/in/berkaykalender/",
     "https://www.behance.net/fancymultimedia",
     "https://www.youtube.com/@berkaykalender",
-    "https://www.instagram.com/fancy.multimedia/",
+    "https://www.instagram.com/byberkaykalender/",
     "https://www.upwork.com/freelancers/~01f688431e3e1dfc50?viewMode=1",
     "https://ko-fi.com/levelupthedev"
   ]
@@ -3096,7 +3099,7 @@
             SELECTED: <strong>Indie Game Cutscene / Trailer</strong> · <strong>02 · 45-75s Cutscene / Trailer</strong> · <strong>Track B · 2D/3D + ComfyUI</strong>
           </div>
           <div class="brief-actions">
-            <a href="mailto:kalenderberkay041@gmail.com" id="briefMailLink" class="pill-cta solid">Send Project Brief →</a>
+            <a href="mailto:berkaykalender@duck.com" id="briefMailLink" class="pill-cta solid">Send Project Brief →</a>
             <a href="https://www.upwork.com/freelancers/~01f688431e3e1dfc50" target="_blank" rel="noopener" class="pill-cta">Upwork Escrow ↗</a>
           </div>
         </div>
@@ -3320,7 +3323,7 @@
             <span>Start a Project Brief</span>
             <span>→</span>
           </a>
-          <a href="mailto:kalenderberkay041@gmail.com?subject=Project%20Inquiry%20%7C%202D%20%26%203D%20Animation" class="pill-cta">
+          <a href="mailto:berkaykalender@duck.com?subject=Project%20Inquiry%20%7C%202D%20%26%203D%20Animation" class="pill-cta">
             <span>Send Direct Inquiry</span>
             <span>↗</span>
           </a>
@@ -3334,7 +3337,7 @@
           <h4>Berkay Kalender</h4>
           <p>2D &amp; 3D Animator · Cutscene Director</p>
           <p>Vilnius, Lithuania</p>
-          <p><a href="mailto:kalenderberkay041@gmail.com?subject=Project%20Inquiry">Send Direct Email ↗</a></p>
+          <p><a href="mailto:berkaykalender@duck.com?subject=Project%20Inquiry">Send Direct Email ↗</a></p>
         </div>
 
         <div class="footer-col">
@@ -3354,7 +3357,7 @@
           <ul>
             <li><a href="https://www.youtube.com/@berkaykalender" target="_blank" rel="noopener">YouTube</a></li>
             <li><a href="https://www.behance.net/fancymultimedia" target="_blank" rel="noopener">Behance</a></li>
-            <li><a href="https://www.instagram.com/fancy.multimedia/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.instagram.com/byberkaykalender/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://ko-fi.com/levelupthedev" target="_blank" rel="noopener">Ko-fi</a></li>
             <li><a href="https://www.linkedin.com/in/berkaykalender/" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
@@ -3865,7 +3868,7 @@
           'Target timeline:\n\n' +
           'Looking forward to hearing availability and a quote.'
         );
-        briefMailLink.href = 'mailto:kalenderberkay041@gmail.com?subject=' + subject + '&body=' + body;
+        briefMailLink.href = 'mailto:berkaykalender@duck.com?subject=' + subject + '&body=' + body;
       }
 
       document.querySelectorAll('[data-brief-group]').forEach(group => {
@@ -3900,7 +3903,7 @@
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText('kalenderberkay041@gmail.com').then(() => {
+          navigator.clipboard.writeText('berkaykalender@duck.com').then(() => {
             const orig = copyEmailBtn.textContent;
             copyEmailBtn.textContent = 'Email Copied ✓';
             setTimeout(() => { copyEmailBtn.textContent = orig; }, 2200);
@@ -3909,7 +3912,7 @@
       }
 
       /* ── NEWSLETTER ──────────────────────────────────────────────────────
-         FormSubmit relays each submission to kalenderberkay041@gmail.com.
+         FormSubmit relays each submission to berkaykalender@duck.com.
          It is a form-to-inbox relay, not a mailing list: it cannot send to
          subscribers and it cannot unsubscribe them.
 
@@ -3926,7 +3929,7 @@
          Do not send that endpoint through fetch(). Buttondown needs the browser
          to follow its response for double opt-in and CAPTCHA.
       ────────────────────────────────────────────────────────────────────── */
-      const NEWSLETTER_ENDPOINT = 'https://formsubmit.co/ajax/kalenderberkay041@gmail.com';
+      const NEWSLETTER_ENDPOINT = 'https://formsubmit.co/ajax/berkaykalender@duck.com';
       const NL_TIMEOUT_MS = 12000;
       const newsletterForm = document.getElementById('newsletterForm');
       const nlEmailInput = document.getElementById('nlEmailInput');
@@ -3942,7 +3945,7 @@
         nlFeedback.classList.toggle('is-error', !!isError);
         if (isError) {
           const fallback = document.createElement('a');
-          fallback.href = 'mailto:kalenderberkay041@gmail.com?subject=Newsletter%20subscribe';
+          fallback.href = 'mailto:berkaykalender@duck.com?subject=Newsletter%20subscribe';
           fallback.textContent = 'Email me the address';
           nlFeedback.appendChild(document.createTextNode(' '));
           nlFeedback.appendChild(fallback);
